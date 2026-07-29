@@ -48,7 +48,7 @@ export default function Resources() {
     },
     {
       q: 'Can I export my entries?',
-      a: 'Currently, entries are stored in your browser\'s localStorage. You can view them all in the Dashboard and take screenshots as needed.',
+      a: 'Currently, entries are stored in your browser\'s local Storage. You can view them all in the Dashboard and take screenshots as needed.',
     },
     {
       q: 'What if I have suicidal thoughts?',
@@ -63,8 +63,8 @@ export default function Resources() {
       a: 'Journaling frequency is personal. Some people benefit from daily entries, others prefer weekly. Find what works best for you.',
     },
     {
-      q: 'Can I clear my data?',
-      a: 'Yes. You can manually delete individual entries from the Dashboard. To clear all data, clear your browser\'s localStorage for this site.',
+      q: 'Can I clear my data?'
+      a: 'Yes. You can manually delete individual entries from the Dashboard. To clear all data, clear your browser\'s local Storage for this site.',
     },
   ];
   
@@ -114,7 +114,7 @@ export default function Resources() {
                 In Crisis? Get Help Now
               </h2>
               <p className="text-red-600 dark:text-red-300">
-                If you\'re experiencing suicidal thoughts or self-harm urges, please reach out immediately.
+                If you're experiencing suicidal thoughts or self-harm urges, please reach out immediately.
               </p>
             </div>
           </div>
@@ -262,17 +262,17 @@ export default function Resources() {
                 A Message About Mental Health
               </h3>
               <p className="text-blue-700 dark:text-blue-300 mb-3">
-                Mental health is as important as physical health. If you\'re struggling, please know:
+                Mental health is as important as physical health. If you're struggling, please know:
               </p>
               <ul className="space-y-2 text-blue-700 dark:text-blue-300 text-sm">
-                <li>✓ You are not alone in what you\'re feeling</li>
+                <li>✓ You are not alone in what you're feeling</li>
                 <li>✓ There is no shame in seeking help</li>
                 <li>✓ Professional help can make a real difference</li>
                 <li>✓ This app is a supportive tool, not a replacement for therapy</li>
                 <li>✓ Your life has value, and you matter</li>
               </ul>
               <p className="mt-4 text-blue-700 dark:text-blue-300 font-semibold">
-                If you\'re in crisis, please reach out to a helpline or trusted person immediately.
+                If you're in crisis, please reach out to a helpline or trusted person immediately.
               </p>
             </div>
           </div>
