@@ -111,7 +111,7 @@ wellness-coach-bot/
    - If detected: Display critical safety alert with helplines
    - If safe: Proceed to analysis
 3. **Sentiment Analysis** → Vader sentiment analyzer computes compound score
-4. **Mood Detection** → Combines sentiment + keyword matching → 9 mood categories
+4. **Mood Detection** → Combines sentiment + keyword matching 
 5. **Wellness Score** → Calculated from sentiment (0-100)
 6. **Supportive Response** → Generates empathetic message from templates
 7. **Activity Suggestions** → Recommends 2-3 coping strategies
