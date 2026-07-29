@@ -1,0 +1,154 @@
+// Sentiment Analysis using vader-sentiment
+import vader from 'vader-sentiment';
+
+/**
+ * Analyzes text sentiment and returns compound score
+ */
+export const analyzeSentiment = (text) => {
+  if (!text || text.trim().length === 0) {
+    return { compound: 0, positive: 0, neutral: 1, negative: 0 };
+  }
+
+  try {
+    const scores = vader.SentimentIntensityAnalyzer.polarity_scores(text);
+    return scores;
+  } catch (error) {
+    console.error('Error analyzing sentiment:', error);
+    return { compound: 0, positive: 0, neutral: 1, negative: 0 };
+  }
+};
+
+/**
+ * Expanded keyword lists per mood — broadened to generalize across
+ * many different phrasings, not just exact test sentences
+ */
+const moodKeywords = {
+  happy: [
+    'happy', 'joy', 'joyful', 'excited', 'wonderful', 'amazing', 'great',
+    'fantastic', 'love', 'beautiful', 'blessed', 'thrilled', 'delighted',
+    'cheerful', 'glad', 'grateful', 'awesome', 'proud', 'smiling', 'elated',
+  ],
+  anxious: [
+    'anxious', 'worried', 'nervous', 'tension', 'tense', 'fear', 'afraid',
+    'panicking', 'panic', 'uneasy', 'apprehensive', 'restless', 'dread',
+    'on edge', 'jittery', 'scared',
+  ],
+  stressed: [
+    'stress', 'stressed', 'overwhelmed', 'pressure', 'burden', 'exhausted',
+    'tired', 'burnt out', 'burned out', 'drained', 'too much', 'can\'t keep up',
+    'juggling', 'deadline', 'swamped',
+  ],
+  angry: [
+    'angry', 'furious', 'rage', 'mad', 'irritated', 'frustrated', 'annoyed',
+    'pissed', 'resentful', 'outraged', 'fed up', 'infuriated', 'livid',
+    'seething',
+  ],
+  lonely: [
+    'lonely', 'alone', 'isolated', 'disconnected', 'abandoned', 'left out',
+    'excluded', 'no one understands', 'nobody around', 'friendless',
+    'unseen', 'invisible', 'distant from everyone',
+  ],
+  sad: [
+    'sad', 'down', 'unhappy', 'upset', 'blue', 'miserable', 'heartbroken',
+    'crying', 'tearful', 'hurt', 'disappointed', 'gloomy', 'low',
+    'grieving', 'missing',
+  ],
+  depressed: [
+    'depressed', 'hopeless', 'worthless', 'despair', 'dark', 'numb', 'empty',
+    'nothing matters', 'no motivation', 'can\'t get out of bed', 'pointless',
+    'giving up', 'exhausted with life', 'no energy', 'lost interest',
+  ],
+};
+
+/**
+ * Detects mood using keyword matching first, sentiment score as fallback
+ */
+export const detectMood = (text, sentimentScores) => {
+  const { compound } = sentimentScores;
+  const lowerText = text.toLowerCase();
+
+  const moodScores = {};
+  for (const [mood, keywords] of Object.entries(moodKeywords)) {
+    moodScores[mood] = keywords.filter((kw) => lowerText.includes(kw)).length;
+  }
+
+  const maxKeywordScore = Math.max(...Object.values(moodScores));
+
+  if (maxKeywordScore > 0) {
+    for (const [mood, score] of Object.entries(moodScores)) {
+      if (score === maxKeywordScore) {
+        return mood;
+      }
+    }
+  }
+
+  // Fallback purely on sentiment compound score if no keywords matched
+  if (compound > 0.5) return 'happy';
+  if (compound > 0.1) return 'neutral';
+  if (compound > -0.2) return 'neutral';
+  if (compound > -0.5) return 'sad';
+  if (compound > -0.7) return 'anxious';
+  return 'depressed';
+};
+
+/**
+ * Calculates wellness score (0-100) based on detected MOOD (not raw compound),
+ * so scores are consistent and practical per mood category.
+ * Uses the compound score to place the result within the mood's defined range,
+ * so entries within the same mood still show some natural variation.
+ */
+export const calculateWellnessScore = (compound, mood) => {
+  const moodRanges = {
+    happy: [90, 100],
+    neutral: [65, 89],
+    anxious: [45, 64],
+    stressed: [40, 59],
+    lonely: [30, 49],
+    sad: [25, 44],
+    angry: [20, 39],
+    depressed: [0, 24],
+  };
+
+  const [min, max] = moodRanges[mood] || moodRanges.neutral;
+
+  // Normalize compound (-1 to 1) into a 0-1 position within the mood's range
+  // so stronger sentiment within a mood still lands higher/lower in that range
+  const normalizedPosition = (compound + 1) / 2; // 0 to 1
+  const score = Math.round(min + normalizedPosition * (max - min));
+
+  return Math.max(min, Math.min(max, score));
+};
+
+/**
+ * Get mood color for UI display
+ */
+export const getMoodColor = (mood) => {
+  const colors = {
+    happy: 'bg-yellow-100 text-yellow-800 border-yellow-300',
+    neutral: 'bg-blue-100 text-blue-800 border-blue-300',
+    sad: 'bg-indigo-100 text-indigo-800 border-indigo-300',
+    anxious: 'bg-orange-100 text-orange-800 border-orange-300',
+    stressed: 'bg-red-100 text-red-800 border-red-300',
+    angry: 'bg-red-200 text-red-900 border-red-400',
+    lonely: 'bg-purple-100 text-purple-800 border-purple-300',
+    depressed: 'bg-slate-200 text-slate-800 border-slate-400',
+  };
+  return colors[mood] || colors.neutral;
+};
+
+/**
+ * Get emoji for mood
+ */
+export const getMoodEmoji = (mood) => {
+  const emojis = {
+    happy: '😊',
+    neutral: '😐',
+    sad: '😢',
+    anxious: '😰',
+    stressed: '😟',
+    angry: '😠',
+    lonely: '😔',
+    depressed: '😞',
+  };
+  return emojis[mood] || '😐';
+};
