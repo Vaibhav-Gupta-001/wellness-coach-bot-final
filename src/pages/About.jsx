@@ -346,7 +346,7 @@ export default function About() {
           <p className="text-lg opacity-95 max-w-2xl mx-auto leading-relaxed">
             We are committed to building a compassionate, accessible, and safe mental health support platform
             that empowers youth to understand themselves better and access the help they need. Mental health is
-            not a luxury—it\'s a fundamental right. We\'re here to support that journey.
+            not a luxury—it's a fundamental right. We're here to support that journey.
           </p>
         </motion.section>
       </div>

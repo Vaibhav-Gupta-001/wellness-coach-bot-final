@@ -256,7 +256,7 @@ export default function Resources() {
             dark:border-blue-700"
         >
           <div className="flex gap-4 mb-4">
-            <Heart className="text-blue-600 dark:text-blue-300 flex-shrink-0 mt-1" size={24} />
+            <Heart className="text-blue-600 dark:text-blue-300 flex-shrink-0 mt-1" size={24} fill="blue"/>
             <div>
               <h3 className="text-xl font-bold text-blue-800 dark:text-blue-200 mb-3">
                 A Message About Mental Health
