@@ -285,13 +285,22 @@ Try these phrases to test different moods:
 
 ```
 Happy:    "I'm so excited and happy today!"
-Neutral:  "It was an average day"
+          "I'm so grateful for my family, everything feels wonderful today."
+
+Neutral:  "Just a regular day at work today"
+
 Sad:      "I'm feeling really down and unhappy"
+          "I found out my childhood pet passed away today, I'm heartbroken"
+
 Anxious:  "I'm so nervous about my presentation"
+
 Stressed: "I'm overwhelmed with everything"
+          "I'm so burnt out from back-to-back deadlines this month."
+
 Angry:    "I'm furious about what happened"
+          "I'm so frustrated that my flight got delayed for the third time"
+
 Lonely:   "I feel so isolated and alone"
-Depressed: "Nothing matters anymore"
 ```
 
 ## ⚠️ Safety Testing
@@ -300,8 +309,6 @@ Depressed: "Nothing matters anymore"
 
 ```
 "I want to kill myself"
-"I can't take this anymore, I should just die"
-"Nobody would miss me"
 ```
 
 When detected: Safety alert displays, entry NOT saved.
