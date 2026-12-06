@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -8,11 +8,16 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+    font-family: 'Plus Jakarta Sans', 'DM Sans', system-ui, -apple-system, sans-serif;
   }
 
   body {
-    @apply bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100;
+    @apply bg-[#f4f1ea] dark:bg-slate-900 text-slate-800 dark:text-slate-100 antialiased;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Plus Jakarta Sans', 'DM Sans', system-ui, sans-serif;
+    letter-spacing: -0.02em;
   }
 
   h1 {
@@ -39,30 +44,78 @@
 /* Component styles */
 @layer components {
   .glass {
-    @apply bg-white/70 dark:bg-slate-900/70 backdrop-blur-md;
+    @apply bg-[#fcfbf7]/90 dark:bg-slate-900/85 backdrop-blur-md;
+  }
+
+  .paper-bg {
+    background-color: #f4f1ea;
+    background-image:
+      radial-gradient(circle at 12% 18%, rgba(15, 76, 70, 0.035) 0%, transparent 45%),
+      radial-gradient(circle at 88% 82%, rgba(168, 119, 32, 0.035) 0%, transparent 45%),
+      url("data:image/svg+xml,%3Csvg width='180' height='180' viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 90 Q 45 45, 90 90 T 180 90' fill='none' stroke='%23d8d1c2' stroke-width='0.75' opacity='0.45'/%3E%3Cpath d='M0 135 Q 45 90, 90 135 T 180 135' fill='none' stroke='%23d8d1c2' stroke-width='0.75' opacity='0.35'/%3E%3Cpath d='M0 45 Q 45 0, 90 45 T 180 45' fill='none' stroke='%23d8d1c2' stroke-width='0.75' opacity='0.35'/%3E%3C/svg%3E");
+  }
+  .dark .paper-bg {
+    background-color: #121917;
+    background-image: none;
   }
 
   .btn-primary {
-    @apply px-6 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold rounded-lg hover:opacity-90 transition-all transform hover:scale-105 shadow-md;
+    @apply px-6 py-3 bg-[#0f4c46] text-[#fcfbf7] font-semibold rounded-md hover:bg-[#0b3d38] transition-all shadow-sm;
   }
 
   .btn-secondary {
-    @apply px-6 py-3 border-2 border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 font-bold rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 transition-all;
+    @apply px-6 py-3 border border-[#d0c9b8] dark:border-slate-600 bg-[#fcfbf7] dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-semibold rounded-md hover:bg-[#faf8f2] dark:hover:bg-slate-700 transition-all;
   }
 
-  .card {
-    @apply bg-white dark:bg-slate-800 rounded-xl p-6 shadow-md border border-slate-200 dark:border-slate-700 transition-all hover:shadow-lg;
+  /* Reference-inspired top-accented warm ivory card */
+  .card, .ref-card {
+    @apply bg-[#fcfbf7] dark:bg-slate-800 rounded-lg border border-[#e0dbd0] dark:border-slate-700 border-t-[3px] border-t-[#0f4c46] dark:border-t-blue-400 shadow-[0_1px_2px_rgba(20,29,28,0.04)] transition-all;
+  }
+
+  .ref-card-header {
+    @apply px-5 py-3.5 border-b border-[#e7e2d6] dark:border-slate-700 flex items-center justify-between gap-3;
+  }
+
+  /* Square-bullet uppercase section label */
+  .section-label {
+    @apply flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.08em] text-[#1c2421] dark:text-slate-200;
+  }
+  .section-label::before {
+    content: '';
+    @apply w-2 h-2 bg-[#0f4c46] dark:bg-blue-400 inline-block shrink-0;
+  }
+
+  .micro-label {
+    @apply text-[10px] font-semibold uppercase tracking-[0.07em] text-[#656b67] dark:text-slate-400;
+  }
+
+  /* Inner metric/info tiles */
+  .ref-tile {
+    @apply bg-[#faf8f2] dark:bg-slate-800/80 border border-[#e2ddd0] dark:border-slate-700 border-t-2 border-t-[#0f4c46] dark:border-t-blue-400 rounded-md p-4;
+  }
+
+  .ref-tile-sage {
+    @apply bg-[#eaf2ec] dark:bg-blue-900/30 border border-[#c6dac9] dark:border-blue-700 rounded-md p-4 text-[#164a37] dark:text-blue-200;
+  }
+
+  .ref-tile-amber {
+    @apply bg-[#fbf0d9] dark:bg-purple-900/30 border border-[#e7d2a4] dark:border-purple-700 rounded-md p-4 text-[#785000] dark:text-purple-200;
+  }
+
+  /* Crisp inner content box (like ISSUE / RESPONSE boxes in reference) */
+  .ref-inset {
+    @apply bg-[#faf8f2] dark:bg-slate-900/60 border border-[#e2ddd0] dark:border-slate-700 rounded-md p-4;
   }
 
   .gradient-bg {
-    @apply bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-slate-900 dark:to-slate-800;
+    @apply paper-bg;
   }
 }
 
 /* Utility styles */
 @layer utilities {
   .text-gradient {
-    @apply bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent;
+    @apply text-[#0f4c46] dark:text-blue-300;
   }
 
   .line-clamp-2 {

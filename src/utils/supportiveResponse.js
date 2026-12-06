@@ -16,7 +16,7 @@ const supportiveResponses = {
     "It's okay to have these calm, steady days. They're moments to recharge. 🌙",
   ],
   sad: [
-    "I hear that you're struggling right now, and that's okay. Sadness is part of being human. Let me help you find some light. 💙",
+    "I hear that you're struggling right now, and that's okay. Sadness is part of being human. Let me help you find some light. 🌿",
     "Your feelings matter, and it's brave to express them. Better days are coming. 🌤️",
     "I see your pain. Please remember that tough times are temporary. You have strength within you. 💪",
   ],
@@ -41,7 +41,7 @@ const supportiveResponses = {
     "Feeling lonely is tough, but community and connection exist for you. You matter. 💛",
   ],
   depressed: [
-    "I'm sensing deep sadness. Please know that depression lies—you ARE worth it. Your life matters. 💙",
+    "I'm sensing deep sadness. Please know that depression lies—you ARE worth it. Your life matters. 🌱",
     "Depression is heavy, and I'm here to support you. Professional help can make a difference. 🏥",
     "Dark thoughts are part of depression, not reality. Please reach out to someone you trust. 🤝",
   ],
@@ -97,7 +97,7 @@ const activitySuggestions = {
   depressed: [
     { name: 'Professional support', emoji: '🏥', description: 'Consider speaking with a therapist' },
     { name: 'Gentle movement', emoji: '🚶', description: 'Even a short walk can help' },
-    { name: 'Self-compassion', emoji: '💙', description: 'Treat yourself like you\'d treat a friend in pain' },
+    { name: 'Self-compassion', emoji: '🌿', description: 'Treat yourself like you\'d treat a friend in pain' },
   ],
 };
 

@@ -19,8 +19,7 @@ export default function About() {
   };
   
   return (
-    <div className="pt-20 pb-16 px-4 min-h-screen bg-gradient-to-br from-blue-50 to-indigo-50
-      dark:from-slate-900 dark:to-slate-800">
+    <div className="pt-24 pb-16 px-4 min-h-screen paper-bg">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <motion.div
@@ -84,7 +83,7 @@ export default function About() {
           <div className="grid md:grid-cols-2 gap-6">
             {[
               {
-                title: '💙 Provide Emotional Support',
+                title: '🌿 Provide Emotional Support',
                 description:
                   'Offer a safe, judgment-free space for youth to express their feelings and receive compassionate responses.',
               },

@@ -1,4 +1,4 @@
-import { Heart } from 'lucide-react';
+import { Heart, Leaf } from 'lucide-react';
 
 /**
  * Footer Component
@@ -7,13 +7,15 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
   
   return (
-    <footer className="bg-slate-50 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-700 mt-16">
+    <footer className="bg-[#fcfbf7] dark:bg-slate-900 border-t border-[#e0dbd0] dark:border-slate-700 mt-16">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid md:grid-cols-3 gap-8 mb-8">
           {/* Brand */}
           <div>
             <div className="flex items-center gap-2 mb-4">
-              <span className="text-2xl">💙</span>
+              <span className="w-7 h-7 rounded-md bg-[#eaf2ec] dark:bg-blue-900/40 border border-[#c6dac9] dark:border-blue-700 flex items-center justify-center text-[#0f4c46] dark:text-blue-300">
+                <Leaf size={16} />
+              </span>
               <span className="font-bold text-lg text-slate-800 dark:text-slate-100">
                 Wellness Coach Bot
               </span>
@@ -75,8 +77,8 @@ export default function Footer() {
         {/* Divider */}
         <div className="border-t border-slate-200 dark:border-slate-700 pt-6">
           {/* Disclaimer */}
-          <div className="bg-blue-50 dark:bg-blue-900 rounded-lg p-4 mb-6">
-            <p className="text-xs text-blue-800 dark:text-blue-200">
+          <div className="ref-tile-amber mb-6">
+            <p className="text-xs leading-relaxed">
               <strong>Disclaimer:</strong> This app is for supportive journaling only and is 
               <strong> NOT a substitute for professional mental healthcare.</strong> If you're experiencing 
               thoughts of self-harm or suicide, please reach out to a mental health professional or 

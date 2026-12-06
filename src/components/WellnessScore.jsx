@@ -86,7 +86,7 @@ export default function WellnessScore({ score = 0, size = 'lg' }) {
         transition={{ duration: 0.5, delay: 0.7 }}
         className={`mt-4 font-semibold text-slate-600 dark:text-slate-400 text-sm`}
       >
-        {score >= 70 ? '✨ Thriving' : score >= 50 ? '🌱 Growing' : score >= 30 ? '💙 Reflecting' : '🫂 Seeking Support'}
+        {score >= 70 ? '✨ Thriving' : score >= 50 ? '🌱 Growing' : score >= 30 ? '🍃 Reflecting' : '🫂 Seeking Support'}
       </motion.p>
     </div>
   );

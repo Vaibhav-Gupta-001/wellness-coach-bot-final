@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
 
 * {
   margin: 0;
@@ -11,7 +10,7 @@ html {
 }
 
 body {
-  font-family: 'Poppins', sans-serif;
+  font-family: 'DM Sans', sans-serif;
   line-height: 1.6;
 }
 
@@ -22,7 +21,7 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: #f3ecdd;
 }
 
 html.dark ::-webkit-scrollbar-track {
@@ -30,7 +29,7 @@ html.dark ::-webkit-scrollbar-track {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #d3c6aa;
   border-radius: 4px;
 }
 
@@ -48,12 +47,12 @@ html.dark ::-webkit-scrollbar-thumb:hover {
 
 /* Selection styling */
 ::selection {
-  background-color: #3b82f6;
+  background-color: #1f6f68;
   color: white;
 }
 
 html.dark ::selection {
-  background-color: #60a5fa;
+  background-color: #3d8a7d;
 }
 
 /* Animations */

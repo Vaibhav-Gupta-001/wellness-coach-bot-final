@@ -82,8 +82,7 @@ export default function Resources() {
   };
   
   return (
-    <div className="pt-20 pb-16 px-4 min-h-screen bg-gradient-to-br from-blue-50 to-indigo-50
-      dark:from-slate-900 dark:to-slate-800">
+    <div className="pt-24 pb-16 px-4 min-h-screen paper-bg">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <motion.div

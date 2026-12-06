@@ -193,3 +193,60 @@ export const clearAllData = () => {
     return false;
   }
 };
+
+/**
+ * Seed realistic sample entries across the last 6 days for viva/demo presentation
+ */
+export const loadDemoEntries = () => {
+  const now = Date.now();
+  const dayMs = 24 * 60 * 60 * 1000;
+  const samples = [
+    {
+      offsetDays: 5,
+      text: 'Feeling overwhelmed with upcoming project deadlines and exams, trying to stay organized.',
+      mood: 'stressed',
+      wellnessScore: 48,
+      sentimentScores: { compound: -0.34, pos: 0.12, neu: 0.62, neg: 0.26 },
+    },
+    {
+      offsetDays: 4,
+      text: 'A bit anxious about the presentation, did some box breathing and felt slightly calmer.',
+      mood: 'anxious',
+      wellnessScore: 54,
+      sentimentScores: { compound: -0.15, pos: 0.18, neu: 0.64, neg: 0.18 },
+    },
+    {
+      offsetDays: 3,
+      text: 'Had a steady, calm afternoon reviewing notes and taking a short walk outside.',
+      mood: 'neutral',
+      wellnessScore: 76,
+      sentimentScores: { compound: 0.31, pos: 0.25, neu: 0.75, neg: 0.0 },
+    },
+    {
+      offsetDays: 2,
+      text: 'Finished the core UI design today and felt really proud of the progress.',
+      mood: 'happy',
+      wellnessScore: 93,
+      sentimentScores: { compound: 0.74, pos: 0.42, neu: 0.58, neg: 0.0 },
+    },
+    {
+      offsetDays: 1,
+      text: 'Grateful for helpful feedback from friends. Feeling motivated and energized.',
+      mood: 'happy',
+      wellnessScore: 96,
+      sentimentScores: { compound: 0.82, pos: 0.51, neu: 0.49, neg: 0.0 },
+    },
+  ];
+
+  const demoEntries = samples.map((s, idx) => ({
+    id: now - s.offsetDays * dayMs + idx,
+    timestamp: new Date(now - s.offsetDays * dayMs).toISOString(),
+    text: s.text,
+    mood: s.mood,
+    wellnessScore: s.wellnessScore,
+    sentimentScores: s.sentimentScores,
+  }));
+
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(demoEntries));
+  return demoEntries;
+};

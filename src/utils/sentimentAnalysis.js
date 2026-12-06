@@ -92,6 +92,50 @@ export const detectMood = (text, sentimentScores) => {
 };
 
 /**
+ * Explainable NLP classification details: returns mood, confidence level,
+ * matched emotion signal words, and which classification path was used.
+ */
+export const analyzeMoodDetails = (text, sentimentScores) => {
+  const { compound } = sentimentScores;
+  const lowerText = text.toLowerCase();
+
+  let bestMood = null;
+  let bestMatches = [];
+
+  for (const [mood, keywords] of Object.entries(moodKeywords)) {
+    const matches = keywords.filter((kw) => lowerText.includes(kw));
+    if (matches.length > bestMatches.length) {
+      bestMood = mood;
+      bestMatches = matches;
+    }
+  }
+
+  if (bestMatches.length > 0 && bestMood) {
+    const confidence =
+      bestMatches.length >= 2 || Math.abs(compound) >= 0.6
+        ? 'high'
+        : 'medium';
+    return {
+      mood: bestMood,
+      confidence,
+      matchedSignals: bestMatches.slice(0, 5),
+      method: 'Lexicon + VADER Polarity',
+    };
+  }
+
+  const mood = detectMood(text, sentimentScores);
+  const absCompound = Math.abs(compound);
+  const confidence = absCompound >= 0.55 ? 'high' : absCompound >= 0.2 ? 'medium' : 'low';
+
+  return {
+    mood,
+    confidence,
+    matchedSignals: [],
+    method: 'VADER Polarity Model',
+  };
+};
+
+/**
  * Calculates wellness score (0-100) based on detected MOOD (not raw compound),
  * so scores are consistent and practical per mood category.
  * Uses the compound score to place the result within the mood's defined range,
