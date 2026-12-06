@@ -60,8 +60,29 @@ const moodKeywords = {
   ],
 };
 
+const NEGATION_WORDS = new Set([
+  'not', 'never', 'no', "don't", 'dont', "didn't", 'didnt',
+  "isn't", 'isnt', "aren't", 'arent', "wasn't", "weren't",
+  "can't", 'cant', "won't", 'wont', 'hardly', 'barely',
+]);
+
 /**
- * Detects mood using keyword matching first, sentiment score as fallback
+ * Returns matched keywords for a mood, ignoring any keyword preceded by a negation word
+ * within the previous 3 words (e.g. "not feeling very happy").
+ */
+const getUnnegatedMatches = (lowerText, keywords) => {
+  const words = lowerText.replace(/[^a-z0-9'\s]/g, ' ').split(/\s+/).filter(Boolean);
+  return keywords.filter((kw) => {
+    const idx = lowerText.indexOf(kw);
+    if (idx === -1) return false;
+    const prefixWords = lowerText.slice(0, idx).replace(/[^a-z0-9'\s]/g, ' ').split(/\s+/).filter(Boolean);
+    const windowWords = prefixWords.slice(-3);
+    return !windowWords.some((w) => NEGATION_WORDS.has(w));
+  });
+};
+
+/**
+ * Detects mood using negation-aware keyword matching first, VADER sentiment as fallback
  */
 export const detectMood = (text, sentimentScores) => {
   const { compound } = sentimentScores;
@@ -69,7 +90,12 @@ export const detectMood = (text, sentimentScores) => {
 
   const moodScores = {};
   for (const [mood, keywords] of Object.entries(moodKeywords)) {
-    moodScores[mood] = keywords.filter((kw) => lowerText.includes(kw)).length;
+    // Never match 'happy' if VADER compound is clearly negative
+    if (mood === 'happy' && compound < -0.1) {
+      moodScores[mood] = 0;
+      continue;
+    }
+    moodScores[mood] = getUnnegatedMatches(lowerText, keywords).length;
   }
 
   const maxKeywordScore = Math.max(...Object.values(moodScores));
@@ -84,7 +110,6 @@ export const detectMood = (text, sentimentScores) => {
 
   // Fallback purely on sentiment compound score if no keywords matched
   if (compound > 0.5) return 'happy';
-  if (compound > 0.1) return 'neutral';
   if (compound > -0.2) return 'neutral';
   if (compound > -0.5) return 'sad';
   if (compound > -0.7) return 'anxious';
@@ -103,7 +128,8 @@ export const analyzeMoodDetails = (text, sentimentScores) => {
   let bestMatches = [];
 
   for (const [mood, keywords] of Object.entries(moodKeywords)) {
-    const matches = keywords.filter((kw) => lowerText.includes(kw));
+    if (mood === 'happy' && compound < -0.1) continue;
+    const matches = getUnnegatedMatches(lowerText, keywords);
     if (matches.length > bestMatches.length) {
       bestMood = mood;
       bestMatches = matches;
