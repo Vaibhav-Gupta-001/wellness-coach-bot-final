@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Send, AlertCircle } from 'lucide-react';
+import { Send, AlertCircle, CheckCircle2 } from 'lucide-react';
 import MoodBadge from '../components/MoodBadge';
 import SafetyAlert from '../components/SafetyAlert';
 import ActivitySuggestion from '../components/ActivitySuggestion';
@@ -18,6 +18,7 @@ export default function Journal() {
   const [wordCount, setWordCount] = useState(0);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [analysisResult, setAnalysisResult] = useState(null);
+  const [savedBanner, setSavedBanner] = useState(false);
   const [showSafetyAlert, setShowSafetyAlert] = useState(false);
   const textareaRef = useRef(null);
   
@@ -95,7 +96,8 @@ export default function Journal() {
     });
     
     if (entry) {
-      alert('Entry saved successfully! 💾');
+      setSavedBanner(true);
+      setTimeout(() => setSavedBanner(false), 3500);
       setText('');
       setAnalysisResult(null);
       setShowSafetyAlert(false);
@@ -125,6 +127,18 @@ export default function Journal() {
             Write freely. Express yourself. Discover your emotions.
           </p>
         </motion.div>
+
+        {savedBanner && (
+          <motion.div
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="mb-6 ref-tile-sage flex items-center gap-2.5 text-sm font-semibold"
+          >
+            <CheckCircle2 size={18} className="text-[#0f4c46] dark:text-blue-300 shrink-0" />
+            <span>Entry saved to your journal! View trends anytime in the Dashboard.</span>
+          </motion.div>
+        )
+        }
         
         {/* Main Content */}
         <motion.div
