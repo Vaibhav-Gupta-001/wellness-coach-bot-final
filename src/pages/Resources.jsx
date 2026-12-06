@@ -63,7 +63,7 @@ export default function Resources() {
       a: 'Journaling frequency is personal. Some people benefit from daily entries, others prefer weekly. Find what works best for you.',
     },
     {
-      q: 'Can I clear my data?'
+      q: 'Can I clear my data?',
       a: 'Yes. You can manually delete individual entries from the Dashboard. To clear all data, clear your browser\'s local Storage for this site.',
     },
   ];
